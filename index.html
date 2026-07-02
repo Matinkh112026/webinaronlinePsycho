@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وبینار درمانگری تحلیلی و جامعه بحران‌زده | گروه روان‌شناسی دالان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #1A2340;
+      --navy-deep:  #111826;
+      --navy-mid:   #243050;
+      --ivory:      #F7F3EE;
+      --ivory-dark: #EDE8E1;
+      --sage:       #7D9E8C;
+      --sage-light: #A8C4B4;
+      --gold:       #C8A96E;
+      --gold-light: #DEC08D;
+      --charcoal:   #2D2D2D;
+      --muted:      #5A6070;
+      --white:      #FFFFFF;
+
+      --radius-sm:  8px;
+      --radius-md:  16px;
+      --radius-lg:  24px;
+
+      --shadow-sm:  0 2px 8px rgba(26,35,64,0.10);
+      --shadow-md:  0 6px 24px rgba(26,35,64,0.14);
+      --shadow-lg:  0 16px 48px rgba(26,35,64,0.18);
+
+      --font: 'Vazirmatn', 'Tahoma', sans-serif;
+    }
+
+    html { font-size: 14px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Typography Scale ─────────────────────────────────────────────────── */
+    h1, h2, h3, h4 { font-weight: 700; line-height: 1.4; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+    h2 { font-size: clamp(1.3rem, 3.5vw, 1.9rem); }
+    h3 { font-size: clamp(1.05rem, 2.5vw, 1.3rem); font-weight: 600; }
+    p  { font-size: 1rem; color: var(--charcoal); }
+
+    /* ─── Header / Hero ────────────────────────────────────────────────────── */
+    .site-header {
+      background: var(--navy-deep);
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    /* decorative arc — the page's signature moment */
+    .site-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 120%, rgba(125,158,140,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% -10%, rgba(200,169,110,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .site-header::after {
+      content: '⌀';
+      font-size: clamp(14rem, 40vw, 28rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.028);
+      position: absolute;
+      left: -4%;
+      top: -10%;
+      line-height: 1;
+      pointer-events: none;
+      font-family: Georgia, serif;
+      user-select: none;
+    }
+
+    /* top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage) 0%, var(--sage-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(125,158,140,0.25);
+    }
+
+    .logo-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.01em;
+    }
+
+    .badge-webinar {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      border: 1px solid rgba(200,169,110,0.4);
+      border-radius: 20px;
+      padding: 0.25rem 0.85rem;
+      letter-spacing: 0.03em;
+      background: rgba(200,169,110,0.08);
+    }
+
+    /* hero content */
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: clamp(3rem, 8vw, 6rem) 1.5rem clamp(3.5rem, 9vw, 7rem);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--sage-light);
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '—';
+      margin: 0 0.5rem;
+      opacity: 0.5;
+    }
+
+    .hero-h1 {
+      color: var(--white);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-h2 {
+      font-size: clamp(1rem, 2.8vw, 1.4rem);
+      font-weight: 400;
+      color: var(--gold-light);
+      margin-bottom: 2.5rem;
+      font-style: italic;
+    }
+
+    .hero-divider {
+      width: 56px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sage), var(--gold));
+      border-radius: 2px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 30px;
+      padding: 0.55rem 1.4rem;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-date-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage-light);
+      flex-shrink: 0;
+    }
+
+    /* ─── Main Content ──────────────────────────────────────────────────────── */
+    .main-content {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: clamp(2.5rem, 6vw, 5rem) 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    /* ─── Section Card ─────────────────────────────────────────────────────── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.8rem, 4vw, 2.8rem);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(26,35,64,0.06);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .card:hover { box-shadow: var(--shadow-md); }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-label-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .icon-intro { background: rgba(125,158,140,0.15); }
+    .icon-topics { background: rgba(200,169,110,0.15); }
+    .icon-who   { background: rgba(26,35,64,0.08); }
+    .icon-rec   { background: rgba(125,158,140,0.15); }
+
+    .section-label h3 {
+      color: var(--navy);
+    }
+
+    .card p {
+      color: #444;
+      font-size: 1rem;
+      line-height: 2;
+      text-align: justify;
+    }
+
+    /* ─── Topics List ──────────────────────────────────────────────────────── */
+    .topics-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    .topics-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      font-size: 0.97rem;
+      line-height: 1.75;
+      color: #3a3a3a;
+    }
+
+    .bullet-mark {
+      flex-shrink: 0;
+      margin-top: 0.45rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), var(--gold));
+    }
+
+    /* ─── Info Box ──────────────────────────────────────────────────────────── */
+    .event-details-block {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: clamp(2rem, 5vw, 3.5rem) 1.5rem 0;
+    }
+
+    .info-box {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 5vw, 3rem);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 100% 0%, rgba(125,158,140,0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 0% 100%, rgba(200,169,110,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .info-box-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .info-box-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--sage-light);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .info-box-headline {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .info-cell {
+      background: rgba(255,255,255,0.04);
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      transition: background 0.2s;
+    }
+
+    .info-cell:hover { background: rgba(255,255,255,0.08); }
+
+    .info-cell-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--sage-light);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .info-cell-value {
+      font-size: 0.97rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.6;
+    }
+
+    .info-cell.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .info-cell-value.price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    /* ─── CTA / Footer ──────────────────────────────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+      padding: clamp(3rem, 8vw, 5.5rem) 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(125,158,140,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .cta-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--sage-light);
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .cta-headline {
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .cta-sub {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 2.2rem;
+    }
+
+    .payment-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-md);
+      padding: 1.7rem 1.8rem;
+      margin: 0 auto 1.8rem;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .payment-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--sage-light);
+      margin-bottom: 1rem;
+    }
+
+    .payment-card-number {
+      direction: ltr;
+      unicode-bidi: plaintext;
+      font-family: 'Courier New', monospace;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .payment-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy-deep);
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 28px rgba(200,169,110,0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: default;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(200,169,110,0.45);
+    }
+
+    /* ─── Site Footer ───────────────────────────────────────────────────────── */
+    .site-footer {
+      background: var(--navy-deep);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 1.4rem 2rem;
+      text-align: center;
+    }
+
+    .site-footer p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ─── Utilities ─────────────────────────────────────────────────────────── */
+    .text-sage { color: var(--sage); }
+
+    /* ─── Responsive ─────────────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 1.1rem 1.2rem;
+      }
+      .badge-webinar {
+        display: none;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .info-cell.span-2 {
+        grid-column: 1;
+      }
+      .card {
+        border-radius: var(--radius-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════
+       HEADER / HERO
+  ══════════════════════════════════════════════════════ -->
+  <header class="site-header">
+
+    <!-- top navigation bar -->
+    <div class="topbar">
+      <div class="logo-area">
+        <div class="logo-mark">د</div>
+        <span class="logo-text">گروه روان‌شناسی دالان</span>
+      </div>
+      <span class="badge-webinar">وبینار آنلاین</span>
+    </div>
+
+    <!-- hero -->
+    <div class="hero-body">
+      <span class="hero-eyebrow">گروه روان‌شناسی دالان</span>
+      <h1 class="hero-h1">درمانگری تحلیلی و جامعه بحران‌زده</h1>
+      <div class="hero-divider"></div>
+      <h2 class="hero-h2">ابژه، پیوند، فروپاشی</h2>
+      <div class="hero-date-pill">
+        <span class="dot"></span>
+        <span>۱۸ تیرماه &nbsp;|&nbsp; ۳ ساعت آموزش آنلاین</span>
+      </div>
+    </div>
+
+  </header>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       EVENT DETAILS
+  ══════════════════════════════════════════════════════ -->
+  <div class="event-details-block">
+    <div class="info-box">
+
+      <div class="info-box-header">
+        <p class="info-box-title">جزئیات رویداد</p>
+        <p class="info-box-headline">اطلاعات ثبت‌نام و برگزاری</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-cell">
+          <span class="info-cell-label">تاریخ برگزاری</span>
+          <span class="info-cell-value">۱۸ تیرماه</span>
+        </div>
+        <div class="info-cell">
+          <span class="info-cell-label">مدت زمان</span>
+          <span class="info-cell-value">۳ ساعت آموزش آنلاین به همراه پرسش‌وپاسخ<br>(۲ ساعت آموزش + ۱ ساعت پرسش‌و‌پاسخ)</span>
+        </div>
+        <div class="info-cell span-2">
+          <span class="info-cell-label">پلتفرم برگزاری</span>
+          <span class="info-cell-value">آنلاین در گوگل میت + دسترسی نامحدود به محتوای ضبط شده</span>
+        </div>
+        <div class="info-cell span-2">
+          <span class="info-cell-label">هزینه ثبت‌نام</span>
+          <span class="info-cell-value price">۶۵۰ هزار تومان</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       CTA SECTION — PAYMENT INFO
+  ══════════════════════════════════════════════════════ -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <p class="cta-eyebrow">ثبت‌نام</p>
+      <h2 class="cta-headline">اطلاعات واریز جهت ثبت‌نام:</h2>
+      <div class="payment-box">
+        <p class="payment-label">💳 اطلاعات واریز:</p>
+        <p class="payment-card-number">6219 8619 1533 3099</p>
+        <p class="payment-name">به نام: فخرالدین اسمعیلی دارستانی</p>
+      </div>
+      <p class="cta-sub">ظرفیت محدود — همین حالا اقدام کنید</p>
+      <a class="cta-button" href="https://t.me/Karshenas_dalan" target="_blank" rel="noopener noreferrer">ارسال رسید پرداخت</a>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════════════════ -->
+  <main>
+    <div class="main-content">
+
+      <!-- Section 1 — Introduction -->
+      <article class="card">
+        <div class="section-label">
+          <div class="section-label-icon icon-intro">🔬</div>
+          <h3>معرفی وبینار</h3>
+        </div>
+        <p>
+          در ایران امروز که تجربه‌ی جنگ و ناامنی جمعی به‌طور هم‌زمان ذهن مراجع و درمانگر را تحت فشار قرار می‌دهد، فرایند درمانگری با چالش‌هایی عمیق و چندلایه مواجه می‌شود. این وبینار با تمرکز بر ظرفیت درمانگر برای نگه‌داشتن فضای درمان در شرایط بحران، می‌کوشد پاسخی بالینی و قابل اتکا به این پرسش بنیادین بدهد که چگونه می‌توان در دل بی‌ثباتی، اضطراب و آشوب بیرونی، همچنان حضور درمانی را حفظ کرد، رابطه را از گسست مصون، و امکان فکر کردن و تجربه‌کردن را در اتاق درمان زنده نگه داشت.
+        </p>
+      </article>
+
+      <!-- Section 2 — Topics -->
+      <article class="card">
+        <div class="section-label">
+          <div class="section-label-icon icon-topics">📋</div>
+          <h3>محورهای مورد بررسی در این وبینار</h3>
+        </div>
+        <ul class="topics-list">
+          <li>
+            <span class="bullet-mark"></span>
+            <span>واکاوی تجربه‌ی اضطراب و فرسایش هیجانی در درمانگر، و تأثیر آن بر ظرفیت روانی او برای نگه‌داشتن فضای درمان</span>
+          </li>
+          <li>
+            <span class="bullet-mark"></span>
+            <span>بررسی دگرگونی‌های الگوهای انتقال و انتقال متقابل در بستر ناامنی جمعی</span>
+          </li>
+          <li>
+            <span class="bullet-mark"></span>
+            <span>تمایز بالینی میان «holding» و «reassurance» و پیامدهای هر یک برای تنظیم هیجانی مراجع در شرایط بحران</span>
+          </li>
+          <li>
+            <span class="bullet-mark"></span>
+            <span>تحلیل چالش‌های حفظ سِتینگ درمانی و بازتعریف مرزها و چارچوب کار بالینی</span>
+          </li>
+          <li>
+            <span class="bullet-mark"></span>
+            <span>بررسی تفاوت‌های مداخله بالینی بر اساس ساختارهای شخصیتی (نوروتیک، مرزی، سایکوتیک) در مواجهه با بحران‌های جمعی</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Section 3 — Audience -->
+      <article class="card">
+        <div class="section-label">
+          <div class="section-label-icon icon-who">👥</div>
+          <h3>این وبینار مناسب چه‌کسانی است؟</h3>
+        </div>
+        <p>
+          این وبینار مناسب روان‌درمانگرانی است که در جست‌وجوی سوپرویژن مستمر، عمیق و حرفه‌ای برای ارتقای کار بالینی خود هستند. همچنین برای درمانگرانی که می‌خواهند در مواجهه با فشارهای ناشی از بحران‌های جمعی، ظرفیت تحلیلی و نگه‌دارندگی خود را تقویت کرده و با دقت و انسجام بیشتری در جلسات درمان حضور داشته باشند.
+        </p>
+      </article>
+
+      <!-- Section 4 — Recording Access -->
+      <article class="card">
+        <div class="section-label">
+          <div class="section-label-icon icon-rec">🎞️</div>
+          <h3>دسترسی به محتوای ضبط شده</h3>
+        </div>
+        <p>
+          این جلسه ضبط خواهد شد و شما به محتوای آنلاین آن به‌صورت نامحدود دسترسی خواهید داشت.
+        </p>
+      </article>
+
+    </div><!-- /.main-content -->
+  </main>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SITE FOOTER
+  ══════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <p>گروه روان‌شناسی دالان &nbsp;·&nbsp; تمامی حقوق محفوظ است</p>
+  </footer>
+
+</body>
+</html>
